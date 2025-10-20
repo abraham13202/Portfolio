@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Abraham Kuriakose - Data Scientist & ML Engineer specializing in AI, NLP, and Computer Vision. Master's student at University of Sydney with expertise in Python, TensorFlow, PyTorch, and AWS.">
+    <meta name="keywords" content="Abraham Kuriakose, Data Scientist, Machine Learning Engineer, AI, NLP, Computer Vision, Python, TensorFlow, PyTorch, University of Sydney">
+    <meta name="author" content="Abraham Kuriakose">
+    <meta name="theme-color" content="#0a0e14">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Abraham Kuriakose - Data Scientist & ML Engineer">
+    <meta property="og:description" content="Data Scientist specializing in AI, NLP, and Computer Vision. 95% accuracy in helmet detection, 92% accuracy in emotion recognition.">
+    <meta property="og:image" content="./AB_Pic.jpeg">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Abraham Kuriakose - Data Scientist & ML Engineer">
+    <meta name="twitter:description" content="Data Scientist specializing in AI, NLP, and Computer Vision">
+
+    <title>Abraham Kuriakose - Data Scientist & ML Engineer | University of Sydney</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>AK</text></svg>">
+
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Abraham Kuriakose",
+        "jobTitle": "Data Scientist",
+        "description": "Data Scientist and ML Engineer specializing in AI, NLP, and Computer Vision",
+        "url": "https://github.com/abraham13202",
+        "sameAs": [
+            "https://linkedin.com/in/abraham13202",
+            "https://github.com/abraham13202"
+        ],
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Ashfield, NSW",
+            "addressCountry": "Australia"
+        },
+        "alumniOf": [
+            {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Sydney",
+                "location": "Sydney, Australia"
+            },
+            {
+                "@type": "CollegeOrUniversity",
+                "name": "Vellore Institute of Technology",
+                "location": "Vellore, India"
+            }
+        ],
+        "knowsAbout": ["Machine Learning", "Deep Learning", "NLP", "Computer Vision", "Python", "TensorFlow", "PyTorch", "AWS"],
+        "email": "abrahamkuriakosevit@gmail.com",
+        "telephone": "+61494395881"
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --terminal-bg: #0a0e14;
+            --terminal-text: #00ff41;
+            --terminal-prompt: #00d4ff;
+            --terminal-error: #ff6b6b;
+            --folder-bg: #1a1f2e;
+            --folder-hover: #2a3f5e;
+            --folder-selected: #00d4ff;
+            --content-bg: #141925;
+            --border-color: #2d3748;
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+        }
+
+        body {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--terminal-bg);
+            color: var(--text-primary);
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        /* Skip to content link for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--terminal-prompt);
+            color: var(--terminal-bg);
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Enhanced Header with Name */
+        .hero-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--terminal-bg) 0%, var(--folder-bg) 100%);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 2px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-name {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+
+        .hero-name span {
+            color: var(--terminal-prompt);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 15px;
+        }
+
+        .cta-button {
+            background: var(--terminal-prompt);
+            color: var(--terminal-bg);
+            padding: 8px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--terminal-prompt);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--terminal-prompt);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--terminal-text);
+            border: 2px solid var(--terminal-text);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--terminal-text);
+            color: var(--terminal-bg);
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+            padding: 90px 20px 20px;
+            gap: 20px;
+        }
+
+        /* Left Terminal */
+        .terminal-section {
+            flex: 1;
+            background: var(--terminal-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .terminal-header {
+            background: var(--folder-bg);
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .dot-red { background: #ff5f56; }
+        .dot-yellow { background: #ffbd2e; }
+        .dot-green { background: #27c93f; }
+
+        .terminal-title {
+            margin-left: 10px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .terminal-body {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .terminal-line {
+            margin-bottom: 8px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .prompt {
+            color: var(--terminal-prompt);
+        }
+
+        .command {
+            color: var(--terminal-text);
+        }
+
+        .output {
+            color: var(--text-secondary);
+            margin-left: 0;
+        }
+
+        .error {
+            color: var(--terminal-error);
+        }
+
+        .success {
+            color: var(--terminal-text);
+        }
+
+        .terminal-input-line {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .terminal-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--terminal-text);
+            font-family: inherit;
+            font-size: 14px;
+            caret-color: var(--terminal-text);
+        }
+
+        /* Right Folder View */
+        .folder-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .folder-explorer {
+            background: var(--folder-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 200px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .explorer-title {
+            font-size: 16px;
+            color: var(--terminal-prompt);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .folders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+        }
+
+        .folder {
+            background: var(--content-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+        }
+
+        .folder:hover, .folder:focus {
+            background: var(--folder-hover);
+            border-color: var(--folder-selected);
+            transform: translateY(-2px);
+            outline: 2px solid var(--folder-selected);
+            outline-offset: 2px;
+        }
+
+        .folder.active {
+            background: var(--folder-hover);
+            border-color: var(--folder-selected);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        .folder-icon {
+            font-size: 20px;
+            user-select: none;
+        }
+
+        .folder-name {
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        /* Content Display */
+        .content-display {
+            flex: 1;
+            background: var(--content-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .content-display::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .content-display::-webkit-scrollbar-track {
+            background: var(--terminal-bg);
+        }
+
+        .content-display::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 4px;
+        }
+
+        .content-display::-webkit-scrollbar-thumb:hover {
+            background: var(--folder-selected);
+        }
+
+        .content-header {
+            font-size: 24px;
+            color: var(--folder-selected);
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .content-body {
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .content-body h3 {
+            color: var(--text-primary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .content-body ul {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .content-body li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+
+        .content-body li:before {
+            content: "▹";
+            color: var(--terminal-prompt);
+            position: absolute;
+            left: -15px;
+        }
+
+        .content-body a {
+            color: var(--terminal-prompt);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .content-body a:hover {
+            color: var(--terminal-text);
+            text-decoration: underline;
+        }
+
+        .skill-category {
+            background: var(--folder-bg);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 3px solid var(--folder-selected);
+        }
+
+        .project-card {
+            background: var(--folder-bg);
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--folder-selected);
+            transform: translateX(5px);
+        }
+
+        .project-title {
+            color: var(--terminal-prompt);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .tech-tag {
+            background: var(--terminal-bg);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            color: var(--terminal-text);
+            border: 1px solid var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 30px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--folder-selected);
+        }
+
+        .timeline-date {
+            color: var(--terminal-prompt);
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .timeline-title {
+            color: var(--text-primary);
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .contact-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .contact-link {
+            background: var(--folder-bg);
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            min-height: 48px;
+        }
+
+        .contact-link:hover, .contact-link:focus {
+            border-color: var(--folder-selected);
+            background: var(--folder-hover);
+            transform: translateX(5px);
+            outline: 2px solid var(--folder-selected);
+            outline-offset: 2px;
+        }
+
+        .welcome-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+        }
+
+        .welcome-ascii {
+            color: var(--terminal-prompt);
+            font-size: 10px;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            white-space: pre;
+        }
+
+        .welcome-text {
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+
+        .welcome-hint {
+            color: var(--terminal-text);
+            font-size: 12px;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .hero-header {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px 20px;
+            }
+
+            .hero-name {
+                font-size: 18px;
+            }
+
+            .hero-cta {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .cta-button {
+                flex: 1;
+                text-align: center;
+            }
+
+            .container {
+                flex-direction: column;
+                padding: 110px 10px 10px;
+                gap: 15px;
+            }
+
+            .terminal-section {
+                height: 300px;
+                min-height: 300px;
+            }
+
+            .folder-explorer {
+                height: auto;
+                min-height: auto;
+            }
+
+            .folders-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 10px;
+            }
+
+            .folder {
+                padding: 12px;
+                font-size: 12px;
+            }
+
+            .content-display {
+                padding: 20px;
+            }
+
+            .welcome-ascii {
+                font-size: 8px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .hero-name {
+                font-size: 16px;
+            }
+
+            .folders-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .content-header {
+                font-size: 20px;
+            }
+
+            .content-body {
+                font-size: 13px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .hero-header,
+            .terminal-section,
+            .folder-explorer {
+                display: none;
+            }
+
+            .content-display {
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --terminal-bg: #000;
+                --text-primary: #fff;
+                --border-color: #fff;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Enhanced Header -->
+    <header class="hero-header" role="banner">
+        <div class="hero-name">
+            <span>Abraham Kuriakose</span> | Data Scientist & ML Engineer
+        </div>
+        <nav class="hero-cta" aria-label="Main navigation">
+            <a href="mailto:abrahamkuriakosevit@gmail.com" class="cta-button" aria-label="Contact via Email">
+                Contact Me
+            </a>
+            <a href="./CV_Abraham Kuriakose.pdf" class="cta-button secondary" download aria-label="Download Resume">
+                Download Resume
+            </a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Left Terminal -->
+        <section class="terminal-section" aria-label="Interactive Terminal">
+            <div class="terminal-header">
+                <div class="terminal-dot dot-red" aria-hidden="true"></div>
+                <div class="terminal-dot dot-yellow" aria-hidden="true"></div>
+                <div class="terminal-dot dot-green" aria-hidden="true"></div>
+                <span class="terminal-title">abraham@portfolio:~</span>
+            </div>
+            <div class="terminal-body" id="terminal" role="log" aria-live="polite" aria-atomic="false">
+                <div class="terminal-line">
+                    <span class="success">Welcome to Abraham Kuriakose's Interactive Portfolio</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">Type 'help' to see available commands or click a folder to explore</span>
+                </div>
+                <div class="terminal-line">
+                    <span class="output">─────────────────────────────────────────</span>
+                </div>
+                <br>
+                <div class="terminal-input-line">
+                    <label for="commandInput" class="prompt">abraham@portfolio:~$</label>
+                    <input type="text"
+                           class="terminal-input"
+                           id="commandInput"
+                           aria-label="Terminal command input"
+                           autocomplete="off"
+                           spellcheck="false"
+                           autofocus>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Folder/Content View -->
+        <main class="folder-section" id="main-content">
+            <!-- Folder Explorer -->
+            <nav class="folder-explorer" aria-label="Portfolio sections">
+                <div class="explorer-title">
+                    Portfolio Navigator
+                </div>
+                <div class="folders-grid" role="menu">
+                    <div class="folder" data-folder="about" role="menuitem" tabindex="0" aria-label="About section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">about</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                    <div class="folder" data-folder="skills" role="menuitem" tabindex="0" aria-label="Skills section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">skills</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                    <div class="folder" data-folder="journey" role="menuitem" tabindex="0" aria-label="Journey section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">journey</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                    <div class="folder" data-folder="projects" role="menuitem" tabindex="0" aria-label="Projects section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">projects</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                    <div class="folder" data-folder="publications" role="menuitem" tabindex="0" aria-label="Publications section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">publications</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                    <div class="folder" data-folder="feedback" role="menuitem" tabindex="0" aria-label="Feedback section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">feedback</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                    <div class="folder" data-folder="connect" role="menuitem" tabindex="0" aria-label="Connect section">
+                        <span class="folder-icon" aria-hidden="true">[</span>
+                        <span class="folder-name">connect</span>
+                        <span class="folder-icon" aria-hidden="true">]</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Content Display -->
+            <article class="content-display" id="contentDisplay" aria-live="polite">
+                <div class="welcome-screen">
+                    <div class="welcome-ascii" aria-label="Data Science ASCII art">
+    ____        _          _____      _
+   |  _ \  __ _| |_ __ _  / ____|    (_)
+   | |_) |/ _` | __/ _` || (___   ___ _  ___ _ __   ___ ___
+   |  _ <| (_| | || (_| | \___ \ / __| |/ _ \ '_ \ / __/ _ \
+   | |_) |\__,_|\__\__,_| ____) | (__| |  __/ | | | (_|  __/
+   |____/                |_____/ \___|_|\___|_| |_|\___\___|
+                    </div>
+                    <div class="welcome-text">Select a folder or type a command in the terminal</div>
+                    <div class="welcome-hint">Try: about | skills | journey | projects | publications | connect</div>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <!-- SEO Content (Hidden but indexable) -->
+    <div style="display: none;" aria-hidden="true">
+        <h1>Abraham Kuriakose - Data Scientist and Machine Learning Engineer</h1>
+        <p>Data Scientist specializing in Machine Learning, Deep Learning, Natural Language Processing (NLP), and Computer Vision. Currently pursuing Master's in Computer Science (Data Science) at University of Sydney.</p>
+
+        <h2>Skills and Expertise</h2>
+        <p>Python, TensorFlow, PyTorch, Scikit-learn, NLP, Computer Vision, YOLOv8, CNN, AWS Cloud Computing, Tableau, Power BI, Data Visualization, Machine Learning, Deep Learning, MLOps</p>
+
+        <h2>Projects</h2>
+        <ul>
+            <li>Helmet Detection and License Plate Recognition using YOLOv8 - 95% accuracy</li>
+            <li>Dynamic Music Recommendation Based on Emotion Detection - 92% accuracy</li>
+            <li>AI-Powered Job Application Automation System with NLP</li>
+            <li>Coronary Disease Risk Assessment System with IoT integration</li>
+        </ul>
+
+        <h2>Experience</h2>
+        <p>Data Scientist at Zenith Management Consultants (June 2024 - January 2025). Developed machine learning-based recruitment systems, improved candidate sourcing by 30%, reduced screening time by 40% using NLP.</p>
+
+        <h2>Education</h2>
+        <p>Master's in Computer Science (Data Science) - University of Sydney (2025-Present)</p>
+        <p>Bachelor's in Computer Science - AI and Robotics - Vellore Institute of Technology (2020-2024)</p>
+
+        <h2>Contact</h2>
+        <p>Email: abrahamkuriakosevit@gmail.com</p>
+        <p>Phone: +61 494 395 881</p>
+        <p>LinkedIn: linkedin.com/in/abraham13202</p>
+        <p>GitHub: github.com/abraham13202</p>
+        <p>Location: Ashfield, NSW, Australia</p>
+    </div>
+
+    <script src="portfolio.js"></script>
+</body>
+</html>

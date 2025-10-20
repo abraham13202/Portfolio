@@ -1,0 +1,32 @@
+# Backup files
+*-old.html
+*-old.js
+*-backup.html
+*-backup.js
+portfolio_backup.html
+portfolio_old_backup.js
+portfolio_revolutionary.js
+
+# System files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
